@@ -20,6 +20,14 @@ browser ──> frontend (nginx :8080) ──/api, /s──> backend (uvicorn :8
 - The redirect route runs a single `UPDATE ... SET clicks = clicks + 1`, so concurrent clicks are not lost.
 - nginx serves the built frontend and proxies `/api` and `/s` to the backend.
 
+## Live demo
+
+- App: https://linkpulse-web-jrb3.onrender.com
+- API docs: https://linkpulse-udrk.onrender.com/docs
+- Health: https://linkpulse-udrk.onrender.com/api/health
+
+The API runs on Render's free web plan with Neon Postgres. Free instances spin down after inactivity, so the first request can take about 50 seconds.
+
 ## Run it locally
 
 ```bash
